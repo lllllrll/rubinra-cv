@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rubin Ra – Arquitecto Cultural & Estratega Global</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --text: #f0f0f5;
+            --text-secondary: #a0a0c0;
+            --accent: #ff5e1e;          /* ELITE ORANGE — премиум, мощный */
+            --accent-glow: rgba(255,94,30,0.25);
+            --border: #2a2a38;
+            --radius: 16px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.75;
+            padding: 3rem 1.5rem;
+            background-image: 
+                radial-gradient(circle at 10% 90%, var(--accent-glow) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, var(--accent-glow) 0%, transparent 40%);
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 920px; 
+            margin: auto; 
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4),
+                        0 0 0 1px rgba(255,94,30,0.08);
+            position: relative;
+        }
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.8;
+        }
+        header { 
+            text-align: center; 
+            padding: 3.5rem 2rem 2.5rem;
+            background: linear-gradient(135deg, rgba(255,94,30,0.06) 0%, transparent 70%);
+        }
+        h1 { 
+            font-size: 3rem; 
+            font-weight: 800; 
+            margin-bottom: .4rem; 
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+        h2 { 
+            font-size: 1.15rem; 
+            color: var(--text-secondary); 
+            font-weight: 500;
+            margin-bottom: .8rem;
+            letter-spacing: 0.8px;
+        }
+        .contact { 
+            font-size: 1rem; 
+            color: var(--accent); 
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .section { 
+            padding: 2.2rem 2.5rem; 
+            border-top: 1px solid var(--border);
+        }
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.1rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 50%;
+            transform: translateY(-50%);
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+        .section-title span {
+            color: var(--accent);
+            font-weight: 800;
+        }
+        p, li { font-size: 1.02rem; margin-bottom: .9rem; }
+        ul { list-style: none; }
+        li { 
+            position: relative; 
+            padding-left: 1.6rem; 
+            margin-bottom: 1rem;
+            transition: all 0.2s ease;
+        }
+        li:hover { transform: translateX(4px); }
+        li::before {
+            content: '▹';
+            position: absolute; left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .highlight { 
+            color: var(--accent); 
+            font-weight: 700; 
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: rgba(255,94,30,0.05);
+            border-radius: 12px;
+            border: 1px dashed rgba(255,94,30,0.2);
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: .85rem;
+            color: var(--text-secondary);
+            margin-top: .3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .cta {
+            background: linear-gradient(135deg, rgba(255,94,30,0.12), rgba(255,94,30,0.04));
+            padding: 2.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta a {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: .9rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,94,30,0.4);
+        }
+        .cta a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,94,30,0.5);
+            background: #ff7a45;
+        }
+        .quote {
+            background: rgba(255,94,30,0.06);
+            padding: 2rem;
+            margin: 2.5rem 0;
+            border-left: 4px solid var(--accent);
+            font-style: italic;
+            font-size: 1.1rem;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+        }
+        .quote::before {
+            content: '“';
+            position: absolute;
+            top: -10px; left: 10px;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            h1 { font-size: 2.3rem; }
+            .section { padding: 1.8rem 1.5rem; }
+            .stats { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <header>
+            <h1>Rubin Ra</h1>
+            <h2>Arquitecto Cultural & Estratega Global de la Industria Musical</h2>
+            <p class="contact">rubin@labellemusique.co | Buenos Aires, Argentina</p>
+        </header>
+
+        <div class="section">
+            <h3 class="section-title">Visión</h3>
+            <p>Creo la próxima era de la cultura musical fusionando <span class="highlight">alcance global</span>, <span class="highlight">maestría digital</span> y <span class="highlight">narrativas conscientes</span>. Construyo ecosistemas mediáticos autosostenibles que convierten artistas en movimientos, sellos en legados y lanzamientos en eventos culturales. Con +12 años escalando música independiente a nivel mundial, entrego promoción de alto impacto, distribución estratégica y alquimia de audiencias — preservando el alma artística y maximizando la velocidad comercial.</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Misión</h3>
+            <p>Empoderar a artistas visionarios, sellos y marcas con sistemas globales de promoción probados, marcos de crecimiento basados en datos y estrategias de resonancia cultural que dominan playlists, feeds y mentes. <strong>No hago booking ni organizo eventos</strong> — construyo la <span class="highlight">infraestructura narrativa</span> que los hace inevitables.</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Competencias Clave</h3>
+            <ul>
+                <li><strong>Promoción Online Global:</strong> +12 años escalando lanzamientos en YouTube, Spotify, TikTok, Facebook, Instagram y comunidades de nicho. Metodología probada de 0 a <strong>1.000 millones de streams</strong>.</li>
+                <li><strong>Construcción de Imperios Mediáticos:</strong> Fundador y curador de <strong>La Belle Musique</strong> — <strong>2M+</strong> de audiencia multiplataforma (YouTube: 1.6M+, Facebook: 195K+, Soundcloud: 168K+).</li>
+                <li><strong>Distribución Estratégica:</strong> Alianzas directas con <strong>Believe Digital</strong> y <strong>Create Music Group</strong> — rollout global sin fisuras, optimización de metadatos, pitching a playlists.</li>
+                <li><strong>Desarrollo y Management de Artistas:</strong> Llevé a <strong>timmies</strong>, <strong>Disappeared Completely</strong> y +20 actos emergentes desde demos caseros hasta playlists editoriales y syncs de marca.</li>
+                <li><strong>Incubación de Sellos:</strong> Creé y escalé varios imprints independientes — ciclo completo: A&R, branding, estrategia de lanzamiento, modelos de ingresos.</li>
+                <li><strong>Sinergia Cross-Media:</strong> Promoción integrada para fotógrafos, videógrafos, modelos e eventos a través del ecosistema visual+sonoro de La Belle Musique.</li>
+                <li><strong>Maestría en Redes Promo:</strong> Alianzas de largo plazo con <strong>INFAMOUS PR</strong>, <strong>PLAY</strong>, <strong>TEA PR</strong> y +50 medios influyentes mundiales.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Trayectoria</h3>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">2M+</div>
+                    <div class="stat-label">Audiencia Total</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">1B+</div>
+                    <div class="stat-label">Streams Generados</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Sellos Fundados</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Años de Experiencia</div>
+                </div>
+            </div>
+
+            <p><strong>2026 — Lanzamiento: Nomadic (Sello Ambient) | Argentina</strong><br>
+            Cofundador de un sello ambient consciente enfocado en sonido espacial, bienestar e inmersión narrativa. Actualmente: curación de roster, identidad visual y campaña de lanzamiento (Q1 2026).</p>
+
+            <p><strong>2025 — presente: Caminos Sonoros | Metodólogo Líder & Marketing | Argentina</strong><br>
+            Diseñé currículum y estrategia de crecimiento para la escuela líder de <em>sound healing</em> y producción musical en Argentina.<br>
+            • Workshop (primer cohorte: noviembre 2025)<br>
+            • Sistema de contenido que fusiona educación, espiritualidad y arte sonoro</p>
+
+            <p><strong>2024 — presente: BAN Talent | Estratega Digital de Eventos | Argentina</strong><br>
+            Líder digital de eventos electrónicos under en Buenos Aires.<br>
+            • +1.200 entradas vendidas vía <em>community seeding</em></p>
+
+            <p><strong>2013 — presente: La Belle Musique | Fundador & Curador Global</strong><br>
+            Convertí un hobby en un instituto cultural:<br>
+            • Syncs: <strong>Cafe Del Mar (Malta)</strong>, <strong>Apple (Kygo: Stole the Show)</strong><br>
+            • Presencia constante en Spotify Editorial (<em>Chill Hits, Ambient Chill</em>, etc.)</p>
+
+            <p><strong>2013 — 2025: Red de Sellos Independientes</strong><br>
+            Fundé y gestioné <strong>4 imprints</strong> bajo el paraguas La Belle Musique:<br>
+            • Chill / Lo-Fi / Ambient / Electronic<br>
+            • Control total: A&R → lanzamiento → promoción → monetización</p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Servicios</h3>
+            <ul>
+                <li>Arquitectura de Campaña de Lanzamiento (sprints de 90 días)</li>
+                <li>Sistema de Dominio en Playlists (editoriales + independientes)</li>
+                <li>Pipeline de Syncs y Partnerships de Marca</li>
+                <li>Curaduría de Identidad Visual (artistas, fotógrafos, videógrafos, modelos)</li>
+                <li>Amplificación Digital de Eventos (pre/post/hype)</li>
+            </ul>
+        </div>
+
+        <div class="cta">
+            <p>Estoy abierto a colaborar con <strong>agencias de publicidad, promo, sellos, marcas, artistas, fotógrafos, videógrafos y modelos</strong> que quieran no solo lanzar — sino <strong>dominar el espacio cultural</strong>.</p>
+            <p>Si tenés un proyecto con alma y ambición, <strong>transformémoslo en un evento</strong>.</p>
+            <a href="mailto:rubin@labellemusique.co">Escribime → rubin@labellemusique.co</a>
+        </div>
+
+        <div class="quote">
+            <p>«Rubin no promociona música — <strong>crea impulso cultural</strong>.»</p>
+        </div>
+
+    </div>
+</body>
+</html>
